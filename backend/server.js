@@ -1,3 +1,9 @@
+require('dotenv').config({
+    path: require('path').join(__dirname, '.env')
+});
+
+const connectDB = require('./config/db');
+
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
@@ -96,8 +102,20 @@ app.post('/delete-student', async (req, res) => {
     }
 });
 
-// Start the server
-const PORT = 3000;
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-});
+// Start the server after connecting to MongoDB
+const PORT = process.env.PORT || 3000;
+
+async function startServer() {
+    try {
+        await connectDB();
+
+        app.listen(PORT, () => {
+            console.log(`Server is running on http://localhost:${PORT}`);
+        });
+    } catch (error) {
+        console.error('Startup failed:', error.message);
+        process.exit(1);
+    }
+}
+
+startServer();
