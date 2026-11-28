@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
 // Add a course
 router.post('/', async (req, res) => {
     try {
-        const { id, name } = req.body;
+        const { id, name } = req.body || {};
 
         if (
             typeof id !== 'string' || !id.trim() ||

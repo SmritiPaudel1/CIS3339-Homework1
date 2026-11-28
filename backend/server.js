@@ -63,7 +63,7 @@ app.get('/api/students', async (req, res) => {
 // Add a student
 async function addStudent(req, res) {
     try {
-        const { name, id, phone, zip } = req.body;
+        const { name, id, phone, zip } = req.body || {};
 
         const fields = [name, id, phone, zip];
 
@@ -94,7 +94,7 @@ app.post('/add-student', addStudent);
 // Original student search endpoint
 app.post('/find-student', async (req, res) => {
     try {
-        const { name } = req.body;
+        const { name } = req.body || {};
 
         if (typeof name !== 'string' || !name.trim()) {
             return res.status(400).json({
@@ -147,7 +147,7 @@ app.delete('/api/students/:id', async (req, res) => {
 // Original student deletion endpoint
 app.post('/delete-student', async (req, res) => {
     try {
-        const { name } = req.body;
+        const { name } = req.body || {};
 
         if (typeof name !== 'string' || !name.trim()) {
             return res.status(400).json({
@@ -206,6 +206,12 @@ app.use((req, res, next) => {
 app.use((error, req, res, next) => {
     if (res.headersSent) {
         return next(error);
+    }
+
+    if (error.type === 'entity.too.large') {
+        return res.status(413).json({
+            error: 'Request body is too large'
+        });
     }
 
     if (error.type === 'entity.parse.failed') {
