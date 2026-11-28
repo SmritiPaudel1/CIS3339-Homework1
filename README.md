@@ -1,72 +1,67 @@
-# CIS 3339 - Homework 1
-## Student Management System
+# CIS 3339 Homework 1 - Student Management System
 
-### Overview
+## About the Project
 
-This project migrates the original Student Management
-System to Vue 3, Express, and MongoDB.
+For this assignment, I migrated the original student management
+system from HTML and JavaScript to Vue 3 and replaced JSON file
+storage with MongoDB.
 
-The application supports student management, course
-management, enrollment, and course roster retrieval.
+The application allows users to add, search, and delete students,
+manage courses, enroll students in courses, and view course rosters.
 
-### Technologies Used
+## Technologies Used
 
-- Vue 3 Composition API
+- Vue 3 (Composition API)
 - Vue Router
 - Pinia
+- Node.js
+- Express
+- MongoDB and Mongoose
 - Vite
-- Node.js and Express
-- MongoDB Community Edition
-- Mongoose
-- dotenv
 
-### Required Software
+## Requirements
 
-- Node.js 22.12 or later in the Node 22 release line
+- Node.js 22.12+ (Node 22)
 - npm
-- Git
 - MongoDB Community Edition
-- Modern web browser
+- Git
 
-### Installation and Startup
+## How to Run the Application
 
-#### 1. Clone the repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/SmritiPaudel1/CIS3339-Homework1.git
 cd CIS3339-Homework1
 ```
 
-#### 2. Start MongoDB
+### 2. Start MongoDB
 
-For macOS with Homebrew and MongoDB Community 8.0:
+On macOS using Homebrew:
 
 ```bash
 brew services start mongodb-community@8.0
 ```
 
-Verify that MongoDB is running:
-
-```bash
-mongosh --eval 'db.runCommand({ ping: 1 })'
-```
-
-For Windows with MongoDB installed as a service,
-run the following in an administrator terminal:
+On Windows, if MongoDB is installed as a service:
 
 ```bash
 net start MongoDB
 ```
 
-For Linux with MongoDB installed as a systemd service:
+On Linux, if MongoDB is installed as a systemd service:
 
 ```bash
 sudo systemctl start mongod
 ```
 
-#### 3. Install backend dependencies
+To check the MongoDB connection:
 
-From the project root:
+```bash
+mongosh --eval 'db.runCommand({ ping: 1 })'
+```
+
+### 3. Install backend dependencies
 
 ```bash
 cd backend
@@ -74,7 +69,7 @@ npm ci
 cd ..
 ```
 
-#### 4. Install frontend dependencies and build
+### 4. Install frontend dependencies and build
 
 ```bash
 cd frontend
@@ -83,147 +78,65 @@ npm run build
 cd ..
 ```
 
-#### 5. Start the application
+### 5. Start the server
 
 ```bash
 cd backend
 node server.js
 ```
 
-Open the application at:
+Open http://localhost:3000 in your browser.
 
-http://localhost:3000
+## Environment Variables
 
-Express serves both the REST API and compiled Vue
-frontend. A separate frontend server is not required.
-
-### Environment Variables
-
-The backend includes a committed .env file:
+The backend/.env file is already included in the repository.
 
 ```env
 MONGODB_URI=mongodb://127.0.0.1:27017/cis3339_homework1
 PORT=3000
 ```
 
-MongoDB collections and indexes are initialized
-automatically. No manual database creation,
-migration, import, or seeding is required.
+There is no need to manually create the database or its collections.
+They are created automatically when the application starts.
 
-Records persist across application restarts.
+## Features
 
-### Application Features
+### Students
 
-#### Student Management
+- Add, search, view, and delete students
+- Validate required fields
+- Prevent duplicate student IDs
 
-- Add students with name, ID, phone, and ZIP code.
-- Search and display student records.
-- Prevent duplicate student IDs.
-- Delete students and associated enrollments.
+### Courses
 
-#### Course Management
+- Add, view, and delete courses
+- Prevent duplicate course IDs
 
-- Add courses with a course ID and name.
-- List available courses.
-- Prevent duplicate course IDs.
-- Delete courses and associated enrollments.
+### Enrollments
 
-#### Enrollment Management
+- Select existing students and courses
+- Enroll students and view course rosters
+- Prevent duplicate enrollments
+- Remove associated enrollments when a student or course is deleted
 
-- Dynamically select existing students and courses.
-- Enroll students in courses.
-- Prevent duplicate enrollments.
-- Validate student and course references.
-- Display course rosters.
+## Testing
 
-### Architecture
+I tested the application by adding students and courses, creating
+enrollments, checking for duplicate records, and deleting students
+and courses.
 
-The frontend uses Vue 3 Composition API, Vue Router,
-Pinia shared state, and reusable Vue components.
+I also cloned the repository into a separate directory and tested
+the installation and production build using a new MongoDB database.
+After restarting the server, I verified that the saved records
+were still available.
 
-The interface includes responsive layouts,
-accessible form labels, loading indicators,
-empty states, and success and error feedback.
+The frontend and backend npm audits reported zero vulnerabilities
+at the time of testing.
 
-The backend uses Express REST APIs and Mongoose
-models with required-field validation, unique
-indexes, reference validation, and cascade deletion.
+## Notes
 
-### REST API
+The application uses a local MongoDB database and does not require
+MongoDB Atlas or any external database service. Cascade deletion
+uses sequential database operations rather than transactions.
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/students | List or search students |
-| POST | /api/students | Create student |
-| DELETE | /api/students/:id | Delete student |
-| GET | /api/courses | List courses |
-| POST | /api/courses | Create course |
-| DELETE | /api/courses/:id | Delete course |
-| GET | /api/enrollments | List enrollments |
-| POST | /api/enrollments | Create enrollment |
-| GET | /api/enrollments/course/:courseId | Course roster |
-
-### Development Mode
-
-Start the backend in one terminal:
-
-```bash
-cd backend
-node server.js
-```
-
-From the project root in another terminal:
-
-```bash
-cd frontend
-npm run dev
-```
-
-Open http://localhost:5173.
-
-Vite proxies API requests to the Express backend.
-
-### Testing
-
-Manual testing included:
-
-- Student creation, search, and deletion
-- Course creation and deletion
-- Duplicate ID prevention
-- Dynamic enrollment dropdowns
-- Duplicate enrollment prevention
-- Course roster retrieval
-- MongoDB persistence
-- Cascade deletion
-- Missing and malformed request bodies
-- Production build and Express integration
-- Direct refresh of Vue Router pages
-
-Both frontend and backend reported zero known
-vulnerabilities during the final npm audit review.
-
-### Limitations
-
-This application is intended for local educational
-use with standalone MongoDB. Cascade deletion uses
-sequential database operations rather than
-multi-document transactions.
-
-### Troubleshooting
-
-If the backend cannot connect, verify that MongoDB
-is running and that backend/.env is present.
-
-If the production page does not load, run
-npm run build inside the frontend directory.
-
-If port 3000 is occupied, stop the other server
-before starting the application.
-
-### Assignment Requirements
-
-The original assignment instructions are preserved
-in ASSIGNMENT.md.
-
-Generated dependencies and production build files
-are excluded from version control.
+The original assignment instructions are available in ASSIGNMENT.md.
