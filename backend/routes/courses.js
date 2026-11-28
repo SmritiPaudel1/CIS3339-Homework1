@@ -1,5 +1,6 @@
 const express = require('express');
 const Course = require('../models/Course');
+const Enrollment = require('../models/Enrollment');
 
 const router = express.Router();
 
@@ -68,6 +69,10 @@ router.delete('/:id', async (req, res) => {
                 error: 'Course not found'
             });
         }
+
+        await Enrollment.deleteMany({
+            courseId: course.id
+        });
 
         res.json({
             message: 'Course deleted successfully',

@@ -7,12 +7,17 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const Student = require('./models/Student');
 const Course = require('./models/Course');
+const Enrollment = require('./models/Enrollment');
+const enrollmentRoutes = require('./routes/enrollments');
+const serializeWrites = require('./middleware/serializeWrites');
 const courseRoutes = require('./routes/courses');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(serializeWrites);
+app.use('/api/enrollments', enrollmentRoutes);
 app.use('/api/courses', courseRoutes);
 
 // Handle database and validation errors
@@ -126,6 +131,10 @@ app.delete('/api/students/:id', async (req, res) => {
             });
         }
 
+        await Enrollment.deleteMany({
+            studentId: student.id
+        });
+
         res.json({
             message: 'Student deleted successfully',
             student
@@ -156,6 +165,10 @@ app.post('/delete-student', async (req, res) => {
             });
         }
 
+        await Enrollment.deleteMany({
+            studentId: student.id
+        });
+
         res.json({
             message: 'Student deleted successfully',
             student
@@ -174,6 +187,7 @@ async function startServer() {
 
         await Student.init();
         await Course.init();
+        await Enrollment.init();
 
         app.listen(PORT, () => {
             console.log(`Server is running on http://localhost:${PORT}`);
