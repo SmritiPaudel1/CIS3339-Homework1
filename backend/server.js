@@ -178,6 +178,49 @@ app.post('/delete-student', async (req, res) => {
     }
 });
 
+// Return JSON for unknown API endpoints
+app.use('/api', (req, res) => {
+    res.status(404).json({
+        error: 'API endpoint not found'
+    });
+});
+
+// Serve the compiled Vue application
+const path = require('path');
+const frontendDist = path.join(__dirname, '../frontend/dist');
+
+app.use(express.static(frontendDist));
+
+// Support Vue Router browser refreshes
+app.use((req, res, next) => {
+    if (req.method === 'GET' && req.accepts('html')) {
+        return res.sendFile(
+            path.join(frontendDist, 'index.html')
+        );
+    }
+
+    next();
+});
+
+// Handle malformed JSON and other request errors
+app.use((error, req, res, next) => {
+    if (res.headersSent) {
+        return next(error);
+    }
+
+    if (error.type === 'entity.parse.failed') {
+        return res.status(400).json({
+            error: 'Invalid JSON request body'
+        });
+    }
+
+    console.error(error);
+
+    res.status(500).json({
+        error: 'Internal server error'
+    });
+});
+
 // Start the server
 const PORT = process.env.PORT || 3000;
 
