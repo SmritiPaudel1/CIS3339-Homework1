@@ -6,11 +6,14 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const Student = require('./models/Student');
+const Course = require('./models/Course');
+const courseRoutes = require('./routes/courses');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use('/api/courses', courseRoutes);
 
 // Handle database and validation errors
 function handleError(res, error) {
@@ -170,6 +173,7 @@ async function startServer() {
         await connectDB();
 
         await Student.init();
+        await Course.init();
 
         app.listen(PORT, () => {
             console.log(`Server is running on http://localhost:${PORT}`);
